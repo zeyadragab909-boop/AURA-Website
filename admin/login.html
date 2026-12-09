@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<title>Admin Login — AURA</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <div id="adminRoot">
+    <div class="admin-login" id="loginWrap">
+      <div class="admin-login-box">
+        <span class="logo">AURA</span>
+        <p class="tag">Admin Dashboard</p>
+        <div class="admin-error" id="loginError"></div>
+        <form id="loginForm">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="loginEmail" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="loginPassword" required>
+          </div>
+          <button type="submit" class="btn primary">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    if (typeof SUPABASE_CONFIGURED !== "undefined" && SUPABASE_CONFIGURED) {
+      document.getElementById("loginForm").addEventListener("submit", handleLogin);
+      // if already signed in, skip straight to dashboard
+      sb && sb.auth.getSession().then(({data}) => { if (data.session) window.location.href = "dashboard.html"; });
+    } else {
+      document.getElementById("loginWrap").style.display = "none";
+      showSetupNotice("adminRoot");
+    }
+  </script>
+</body>
+</html>

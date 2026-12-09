@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<title>Dashboard — AURA Admin</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <div id="adminRoot">
+    <div class="admin-shell" id="shell" style="display:none;">
+      <aside class="admin-sidebar">
+        <span class="logo">AURA</span>
+        <span class="tag">Admin Dashboard</span>
+        <nav class="admin-nav">
+          <a href="#" id="nav-products" class="active" onclick="showPanel('products');return false;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 8v8l8 4 8-4V8"/></svg>
+            Products
+          </a>
+          <a href="#" id="nav-orders" onclick="showPanel('orders');return false;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+            Orders
+          </a>
+          <a href="#" id="nav-bundles" onclick="showPanel('bundles');return false;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><path d="M7 10v4M17 10v4M5 17h14"/></svg>
+            Bundles
+          </a>
+          <a href="#" id="nav-reports" onclick="showPanel('reports');return false;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5M4 19h16M8 19v-6M13 19V9M18 19v-9"/></svg>
+            Reports
+          </a>
+          <a href="#" id="nav-settings" onclick="showPanel('settings');return false;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09A1.7 1.7 0 009 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.6a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 9a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.51 1z"/></svg>
+            Settings
+          </a>
+        </nav>
+        <div class="admin-sidebar-foot">
+          <button onclick="handleLogout()">Sign Out</button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <!-- PRODUCTS PANEL -->
+        <section class="admin-panel active" id="panel-products">
+          <div class="admin-topbar">
+            <div>
+              <h1>Products</h1>
+              <div class="sub">Manage what's live on the storefront</div>
+            </div>
+            <button class="btn primary btn-sm" onclick="openProductForm()">+ Add Product</button>
+          </div>
+
+          <div class="admin-stat-row">
+            <div class="admin-stat-card"><div class="num" id="statProductCount">–</div><div class="label">Products Live</div></div>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr><th>Image</th><th>Name</th><th>Category</th><th>Color</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="productsBody">
+              <tr class="admin-empty-row"><td colspan="7">Loading…</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- BUNDLES PANEL -->
+        <section class="admin-panel" id="panel-bundles">
+          <div class="admin-topbar">
+            <div>
+              <h1>Bundles</h1>
+              <div class="sub">Pair two products at a discounted bundle price</div>
+            </div>
+            <button class="btn primary btn-sm" onclick="openBundleForm()">+ Add Bundle</button>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Product 1</th><th>Product 2</th><th>Bundle Price</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="bundlesBody">
+              <tr class="admin-empty-row"><td colspan="5">Loading…</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ORDERS PANEL -->
+        <section class="admin-panel" id="panel-orders">
+          <div class="admin-topbar">
+            <div>
+              <h1>Orders</h1>
+              <div class="sub">Orders placed through the storefront checkout</div>
+            </div>
+          </div>
+
+          <div class="admin-stat-row">
+            <div class="admin-stat-card"><div class="num" id="statOrderCount">–</div><div class="label">Total Orders</div></div>
+            <div class="admin-stat-card"><div class="num" id="statRevenue">–</div><div class="label">Revenue</div></div>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr class="admin-empty-row"><td colspan="7">Loading…</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- REPORTS PANEL -->
+        <section class="admin-panel" id="panel-reports">
+          <div class="admin-topbar">
+            <div>
+              <h1>Reports</h1>
+              <div class="sub">Sales performance at a glance</div>
+            </div>
+          </div>
+
+          <div class="admin-stat-row stat-row-4">
+            <div class="admin-stat-card"><div class="num" id="repRevenue">–</div><div class="label">Total Revenue</div></div>
+            <div class="admin-stat-card"><div class="num" id="repOrders">–</div><div class="label">Total Orders</div></div>
+            <div class="admin-stat-card"><div class="num" id="repAOV">–</div><div class="label">Avg. Order Value</div></div>
+            <div class="admin-stat-card"><div class="num" id="repTopCat">–</div><div class="label">Top Category</div></div>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-card">
+              <h4>Revenue — Last 30 Days</h4>
+              <canvas id="revenueChart" height="220"></canvas>
+            </div>
+            <div class="report-card">
+              <h4>Top Products by Units Sold</h4>
+              <canvas id="topProductsChart" height="220"></canvas>
+            </div>
+            <div class="report-card">
+              <h4>Orders by Status</h4>
+              <canvas id="statusChart" height="220"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS PANEL -->
+        <section class="admin-panel" id="panel-settings">
+          <div class="admin-topbar">
+            <div>
+              <h1>Settings</h1>
+              <div class="sub">Customize the storefront's look</div>
+            </div>
+          </div>
+
+          <div class="account-card" style="max-width:560px;">
+            <h3>Site Colors</h3>
+            <p style="font-size:13px;color:var(--brown-soft);margin-bottom:24px;">Changes apply to the live storefront within a few seconds of saving.</p>
+            <form id="themeForm">
+              <div class="theme-row">
+                <label>Background (Ivory)</label>
+                <input type="color" id="t_ivory" value="#F7F4EF">
+              </div>
+              <div class="theme-row">
+                <label>Secondary Background (Beige)</label>
+                <input type="color" id="t_beige" value="#E7DED4">
+              </div>
+              <div class="theme-row">
+                <label>Accent (Rose)</label>
+                <input type="color" id="t_rose" value="#D9A7A7">
+              </div>
+              <div class="theme-row">
+                <label>Text (Brown)</label>
+                <input type="color" id="t_brown" value="#3B2E2A">
+              </div>
+              <div class="admin-modal-actions" style="margin-top:8px;">
+                <span class="btn-text" onclick="resetThemeDefaults()">Reset to Default</span>
+                <button type="submit" class="btn primary" id="saveThemeBtn">Save Colors</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Product add/edit modal -->
+  <div class="admin-modal-overlay" id="productModalOverlay">
+    <div class="admin-modal">
+      <h3 id="modalTitle">Add New Product</h3>
+      <form id="productForm">
+        <div class="admin-image-drop" onclick="document.getElementById('f_image').click()">
+          <img id="imagePreview" style="display:none;">
+          <div id="imageDropText">Click to upload an image</div>
+        </div>
+        <input type="file" id="f_image" accept="image/*" style="display:none;" onchange="onImageChosen(this)">
+
+        <div class="field">
+          <label>Product Name</label>
+          <input type="text" id="f_name" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Category</label>
+            <select id="f_category">
+              <option>Maxi</option>
+              <option>Midi</option>
+              <option>Mini</option>
+              <option>Evening</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price (USD)</label>
+            <input type="number" id="f_price" min="0" step="1" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Discount Price (optional)</label>
+          <input type="number" id="f_discount" min="0" step="1" placeholder="Leave empty for no discount">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Color Name</label>
+            <input type="text" id="f_color" placeholder="e.g. Midnight Navy">
+          </div>
+          <div class="field">
+            <label>Color Swatch</label>
+            <input type="color" id="f_colorHex" style="height:44px;padding:2px;">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Available Sizes &amp; Stock</label>
+          <div class="admin-sizes-check" id="sizesCheck"></div>
+          <div class="admin-stock-hint">Tick a size to make it available, and set how many pieces you have. Leave the quantity as-is (or blank) if you don't want to track stock for it — it'll stay always available.</div>
+        </div>
+
+        <div class="field">
+          <label>Description</label>
+          <textarea id="f_desc" rows="3"></textarea>
+        </div>
+
+        <div class="admin-modal-actions">
+          <span class="btn-text" onclick="closeProductForm()">Cancel</span>
+          <button type="submit" class="btn primary" id="saveProductBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bundle add/edit modal -->
+  <div class="admin-modal-overlay" id="bundleModalOverlay">
+    <div class="admin-modal">
+      <h3 id="bundleModalTitle">Add New Bundle</h3>
+      <form id="bundleForm">
+        <div class="field">
+          <label>Bundle Name</label>
+          <input type="text" id="b_name" placeholder="e.g. Evening Duo" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Product 1</label>
+            <select id="b_product1" required></select>
+          </div>
+          <div class="field">
+            <label>Product 2</label>
+            <select id="b_product2" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Bundle Price (USD)</label>
+          <input type="number" id="b_price" min="0" step="1" required>
+        </div>
+        <div class="admin-modal-actions">
+          <span class="btn-text" onclick="closeBundleForm()">Cancel</span>
+          <button type="submit" class="btn primary" id="saveBundleBtn">Save Bundle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    (async ()=>{
+      const ok = await requireAuth();
+      if(ok){
+        document.getElementById("shell").style.display = "grid";
+        document.getElementById("productForm").addEventListener("submit", saveProduct);
+        document.getElementById("bundleForm").addEventListener("submit", saveBundle);
+        document.getElementById("themeForm").addEventListener("submit", saveTheme);
+        loadProducts();
+      }
+    })();
+  </script>
+</body>
+</html>
